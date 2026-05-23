@@ -1,31 +1,43 @@
 <template>
   <Header />
-  <section class="page-content">
-    <h1>{{ $t('定价方案') }}</h1>
-    <p>{{ $t('每间房每月仅需 2-3 美元，轻松接入AI客服。') }}</p>
-  </section>
+  <div class="container">
+    <h2>套餐报价</h2>
+
+    <h3>模式 A（平台内置 Llama）</h3>
+    <table>
+      <tr><th>客房规模</th><th>月付单价</th></tr>
+      <tr><td>1-20 间</td><td>$5.5/间/月</td></tr>
+      <tr><td>21-80 间</td><td>$5.2/间/月</td></tr>
+      <tr><td>81 间以上</td><td>$4.9/间/月</td></tr>
+    </table>
+
+    <h3>模式 B（自备第三方模型）</h3>
+    <table>
+      <tr><th>客房规模</th><th>月付单价</th></tr>
+      <tr><td>1-20 间</td><td>$2.0/间/月</td></tr>
+      <tr><td>21-80 间</td><td>$1.8/间/月</td></tr>
+      <tr><td>81 间以上</td><td>$1.6/间/月</td></tr>
+    </table>
+
+    <router-link to="/login" class="cta">立即注册</router-link>
+  </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import Header from "../components/Header.vue";
 </script>
 
 <style scoped>
-.page-content {
-  min-height: 100vh;
-  text-align: center;
-  padding: 100px 20px;
-  background-image: url('https://img0.baidu.com/it/u=3890291330,3134567890&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500');
-  background-size: 80px 80px;
-  background-repeat: repeat;
-  background-color: #f9f5f0;
-}
-
-.page-content h1, .page-content p {
-  background: rgba(255,255,255,0.85);
+.container { max-width: 900px; margin: 40px auto; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+.cta {
   display: inline-block;
-  padding: 8px 16px;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #0055aa;
+  color: #fff;
+  text-decoration: none;
   border-radius: 4px;
-  margin: 8px 0;
 }
 </style>

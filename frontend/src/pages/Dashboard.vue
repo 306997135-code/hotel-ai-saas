@@ -1,51 +1,38 @@
 <template>
-  <div class="dashboard-page">
-    <header class="dashboard-header">
-      <h1>{{ $t('管理后台') }}</h1>
-    </header>
-    <div class="dashboard-content">
-      <div class="card">
-        <h3>{{ $t('今日订单') }}</h3>
-        <p>12</p>
-      </div>
-      <div class="card">
-        <h3>{{ $t('在线客服') }}</h3>
-        <p>5</p>
-      </div>
+  <Header />
+  <div class="dashboard">
+    <h1>{{ $t("hotel.dashboard") }}</h1>
+
+    <div v-if="hotel">
+      <p>酒店名称：{{ hotel.name }}</p>
+      <p>当前套餐：{{ subscription?.plan }}</p>
+      <p>模型模式：{{ subscription?.modelMode }}</p>
     </div>
+
+    <router-link to="/rooms">{{ $t("hotel.rooms") }}</router-link>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import Header from "../components/Header.vue";
+import { onMounted, ref } from "vue";
+import axios from "axios";
+import { useAuthStore } from "../store";
+
+const auth = useAuthStore();
+const hotel = ref<any>(null);
+const subscription = ref<any>(null);
+
+onMounted(async () => {
+  const res = await axios.get(
+    `${import.meta.env.VITE_API_BASE_URL}/hotel/me`,
+    { headers: { Authorization: `Bearer ${auth.token}` } }
+  );
+  hotel.value = res.data.hotel;
+  subscription.value = res.data.hotel.subscription;
+});
 </script>
 
 <style scoped>
-.dashboard-page {
-  min-height: 100vh;
-  padding: 20px;
-  background-image: url('https://img0.baidu.com/it/u=3890291330,3134567890&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500');
-  background-size: 80px 80px;
-  background-repeat: repeat;
-  background-color: #f9f5f0;
-}
-
-.dashboard-header {
-  background: rgba(255, 255, 255, 0.9);
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-
-.dashboard-content {
-  display: flex;
-  gap: 20px;
-}
-
-.card {
-  background: rgba(255, 255, 255, 0.9);
-  padding: 20px;
-  border-radius: 8px;
-  width: 150px;
-  text-align: center;
-}
+.dashboard { padding: 20px; }
 </style>
