@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  language     String   @default("en")
+  hotel        Hotel?   @relation(fields: [hotelId], references: [id])
+  hotelId      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model Hotel {
+  id           String      @id @default(cuid())
+  name         String
+  domain       String?
+  ownerId      String      @unique
+  owner        User        @relation(fields: [ownerId], references: [id])
+  rooms        Room[]
+  qrCodes      QRCode[]
+  subscription Subscription?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  number    String
+  hotelId   String
+  hotel     Hotel    @relation(fields: [hotelId], references: [id])
+  qrCode    QRCode?  @relation(fields: [qrCodeId], references: [id])
+  qrCodeId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model QRCode {
+  id        String   @id @default(cuid())
+  dataUrl   String
+  roomId    String?
+  room      Room?    @relation(fields: [roomId], references: [id])
+  hotelId   String
+  hotel     Hotel    @relation(fields: [hotelId], references: [id])
+  createdAt DateTime @default(now())
+  expired   Boolean  @default(false)
+}
+
+model Subscription {
+  id         String    @id @default(cuid())
+  hotelId    String    @unique
+  plan       PlanType
+  modelMode  ModelMode
+  startDate  DateTime  @default(now())
+  endDate    DateTime
+  paidUntil  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+enum PlanType {
+  A
+  B
+}
+
+enum ModelMode {
+  LLAMA
+  OPENAI
+}
